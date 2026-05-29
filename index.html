@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galaxy of Legends | Guided Family RPG</title>
+  <meta name="description" content="A polished multiplayer Star Wars-inspired family tabletop RPG app with a step-by-step Game Master guide.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand"><span class="sigil">✦</span> Galaxy of Legends</div>
+      <div class="navlinks">
+        <a href="#play">Room</a><a href="#guide">GM Guide</a><a href="#rules">Rules</a><a href="#characters">Heroes</a><a href="#reference">Reference</a><a href="#print">Print</a>
+      </div>
+    </nav>
+    <section class="crawl-card">
+      <p class="eyebrow">Deluxe guided multiplayer edition</p>
+      <h1>Shadows of the Kyber Core</h1>
+      <p class="lead">A complete family tabletop RPG app with room codes, shared dice rolls, character tools, and a scene-by-scene Game Master walkthrough that tells you exactly what to read, ask, roll, and do next.</p>
+      <div class="cta-row"><a class="btn primary" href="#guide">Run the Guided Adventure</a><a class="btn" href="#play">Create a Room</a></div>
+    </section>
+  </header>
+
+  <main>
+    <section id="play" class="panel grid two">
+      <div>
+        <p class="eyebrow">Multiplayer table</p>
+        <h2>Create or Join a Room</h2>
+        <p>One person creates a room and shares the six-character code. Everyone else joins with that code from their own phone, tablet, or laptop. Dice rolls, party stats, GM notes, and the mission log sync across the table.</p>
+        <div class="form-row"><input id="playerName" placeholder="Your name (GM or player)"><button id="createRoom" class="btn primary">Create Room as GM</button></div>
+        <div class="form-row"><input id="roomCode" placeholder="Room code"><button id="joinRoom" class="btn">Join Room</button></div>
+        <p id="roomStatus" class="status">Not connected yet.</p>
+        <p id="identityStatus" class="status">Role: not assigned yet. Create a room to become Game Master, or join a room as a player.</p>
+        <div class="tip"><b>GM Tip:</b> Create the room first, then use the guided adventure below. When a scene changes, click “Send This Scene to Room” so everyone sees the current objective.</div>
+      </div>
+      <div class="holo-card">
+        <h3>Current Room</h3>
+        <div class="room-code" id="activeRoom">------</div>
+        <p id="objective">Create or join a room to sync the table.</p>
+        <div class="stat-grid">
+          <label>Shared Health <input id="sharedHealth" type="number" min="0" max="20" value="5"></label>
+          <label>Force Pool <input id="forcePool" type="number" min="0" max="20" value="3"></label>
+          <label>Hero Tokens <input id="heroTokens" type="number" min="0" max="50" value="2"></label>
+          <label>Credits <input id="credits" type="number" min="0" value="100"></label>
+        </div>
+        <button id="saveParty" class="btn small">Sync Party Stats</button>
+      </div>
+    </section>
+
+    <section class="panel grid two">
+      <div class="tool-card">
+        <h2>Dice Roller</h2>
+        <p>Roll when a hero tries something dangerous, dramatic, sneaky, funny, or heroic.</p>
+        <div class="form-row"><input id="rollReason" placeholder="Reason: blaster shot, Force leap, hack door"><button id="rollDie" class="btn primary">Roll 1d6</button></div>
+        <div id="lastRoll" class="big-result">No roll yet</div>
+      </div>
+      <div class="tool-card">
+        <h2>Mission Log</h2>
+        <div class="form-row"><input id="logText" placeholder="Add table note"><button id="addLog" class="btn">Add</button></div>
+        <div id="missionLog" class="scrollbox"></div>
+      </div>
+    </section>
+
+    <section id="guide" class="panel guide-panel">
+      <p class="eyebrow">Game Master Guided Walkthrough</p>
+      <h2>Run the Adventure Step by Step</h2>
+      <p class="intro">This section is designed so the Game Master can simply read the boxed text, ask the listed questions, call for the listed rolls, and move to the next scene. Use the Previous and Next buttons to advance through the campaign.</p>
+      <div class="guide-toolbar">
+        <button id="prevScene" class="btn">Previous Scene</button>
+        <select id="sceneSelect" aria-label="Choose scene"></select>
+        <button id="nextScene" class="btn primary">Next Scene</button>
+        <button id="syncScene" class="btn">Send This Scene to Room</button>
+      </div>
+      <div id="sceneCard" class="scene-card"></div>
+    </section>
+
+    <section id="rules" class="panel">
+      <p class="eyebrow">Core Rules Reference</p>
+      <h2>The Simple 1d6 System</h2>
+      <div class="rules-grid">
+        <article><h3>Roll Results</h3><ul><li><b>1:</b> Critical failure plus a complication.</li><li><b>2–3:</b> Failure, but the story moves forward.</li><li><b>4–5:</b> Success.</li><li><b>6:</b> Heroic success with an extra cool effect.</li></ul></article>
+        <article><h3>Health</h3><p>Heroes begin with 5 Health. At 0 Health, they are knocked out, captured, pinned down, or rescued by friends. Keep it family-friendly unless everyone wants higher stakes.</p></article>
+        <article><h3>Advantage</h3><p>Roll 2 dice and keep the highest when players have a clever plan, high ground, teamwork, help from gear, or a perfect Star Wars-style one-liner.</p></article>
+        <article><h3>Disadvantage</h3><p>Roll 2 dice and keep the lowest when the heroes are hurt, rushed, scared, blinded, outnumbered, or trying something extremely difficult.</p></article>
+        <article><h3>Hero Tokens</h3><p>Award tokens for teamwork, bravery, kindness, creativity, and funny roleplay. Spend 1 token to reroll, avoid 1 damage, add a helpful detail, or rescue a teammate from danger.</p></article>
+        <article><h3>Scene Difficulty</h3><p>Easy actions succeed on 3+. Normal actions succeed on 4+. Hard actions succeed on 5+. Impossible actions need a 6, a clever plan, or teamwork.</p></article>
+      </div>
+    </section>
+
+    <section id="how" class="panel">
+      <p class="eyebrow">How the Game Is Played</p>
+      <h2>Start-to-Finish Table Instructions</h2>
+      <div class="steps">
+        <article><span>1</span><h3>Create Heroes</h3><p>Each player picks a species, class, name, gear, and special ability. Younger kids can simply pick “Jedi,” “Droid,” “Smuggler,” or “Bounty Hunter.”</p></article>
+        <article><span>2</span><h3>Open a Room</h3><p>The Game Master creates a room. Players join with the code so dice rolls, party stats, and mission notes sync for everyone.</p></article>
+        <article><span>3</span><h3>Use the Guided Walkthrough</h3><p>Start at Scene 1. Read the boxed text out loud. Ask the scene questions. Let players choose actions. Roll only when the outcome is uncertain.</p></article>
+        <article><span>4</span><h3>Advance Scenes</h3><p>After the heroes solve, escape, win, or make a dramatic choice, click Next Scene. Send the new objective to the room.</p></article>
+        <article><span>5</span><h3>Reward Creativity</h3><p>Give Hero Tokens for teamwork, brave choices, funny ideas, and cinematic moments. Spend tokens to reroll or avoid damage.</p></article>
+        <article><span>6</span><h3>Finish the Movie</h3><p>Travel from the desert cantina to jungle ruins, space battles, an ice fortress, and the final Kyber Core showdown.</p></article>
+      </div>
+    </section>
+
+    <section id="characters" class="panel grid two">
+      <div>
+        <p class="eyebrow">Character Builder</p>
+        <h2>Build a Hero</h2>
+        <div class="builder">
+          <input id="heroName" placeholder="Hero name">
+          <select id="species"><option>Human</option><option>Wookiee</option><option>Twi'lek</option><option>Rodian</option><option>Mon Calamari</option><option>Jawa</option><option>Droid</option></select>
+          <select id="heroClass"><option>Jedi Padawan</option><option>Smuggler</option><option>Droid Specialist</option><option>Bounty Hunter</option><option>Rebel Hero</option><option>Engineer</option><option>Scout</option></select>
+          <button id="buildHero" class="btn primary">Generate Hero Sheet</button>
+        </div>
+      </div>
+      <div id="heroSheet" class="character-sheet"><h3>Your Hero Sheet</h3><p>Choose options and generate a hero.</p></div>
+    </section>
+
+    <section id="gm" class="panel grid two">
+      <div>
+        <p class="eyebrow">Game Master Board</p>
+        <h2>Scene Control</h2>
+        <label>Current Act <input id="currentAct" value="Act 1 - Escape from Tatooine"></label>
+        <label>Objective <input id="currentObjective" value="Escape Mos Sola Outpost and reach the Starling Falcon."></label>
+        <label>Scene Notes <textarea id="sceneNotes">Stormtroopers enter the cantina. The heroes must escape with the Kyber clue.</textarea></label>
+        <div class="stat-grid"><label>Threat <input id="threat" type="number" value="1"></label><label>Round <input id="round" type="number" value="1"></label></div>
+        <button id="saveGM" class="btn primary">Sync GM Board</button>
+      </div>
+      <div>
+        <h2>GM Cheat Sheet</h2>
+        <ul class="cheats">
+          <li>Say yes to cool ideas whenever possible.</li>
+          <li>Make failures funny or dramatic, not boring.</li>
+          <li>Give each kid a spotlight moment every scene.</li>
+          <li>Use Hero Tokens to reward teamwork.</li>
+          <li>When stuck, add: a chase, a droid, a secret door, or a dramatic villain message.</li>
+          <li>Every scene should answer: What do the heroes see? What danger is here? What choice do they have?</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="reference" class="panel">
+      <p class="eyebrow">Reference Library</p>
+      <h2>Classes, Force Powers, Gear, Enemies, and Rewards</h2>
+      <div class="rules-grid">
+        <article><h3>Classes</h3><p><b>Jedi Padawan:</b> Force Push, training saber. <b>Smuggler:</b> Lucky Escape, blaster. <b>Droid Specialist:</b> Scan Everything, repair kit. <b>Bounty Hunter:</b> Target Lock, jetpack. <b>Rebel Hero:</b> Rally Team, leadership. <b>Engineer:</b> Quick Repair. <b>Scout:</b> Stealth Expert.</p></article>
+        <article><h3>Force Powers</h3><p>Force Push, Leap, Mind Trick, Speed, Heal, Shield, Future Vision, Beast Control. Dark side villains may use Lightning, Saber Throw, Shadow Choke, and Fear Vision.</p></article>
+        <article><h3>Gear</h3><p>Lightsabers, blasters, jetpacks, grapples, holo-disguises, repair kits, shield generators, droid companions, rare kyber crystals, vibroblades, thermal charges.</p></article>
+        <article><h3>Enemies</h3><p>Stormtroopers: 1 Health. Dark Troopers: 3 Health. Bounty Hunters: 4 Health. Sith Inquisitor: 5 Health. General Kraal: 6 Health. Lord Malvek: 8 Health.</p></article>
+        <article><h3>Rewards</h3><p>Hero Tokens, upgraded gear, starship upgrades, Force visions, new allies, credits, secret maps, droid companions, and special titles like “Defender of Yavora Prime.”</p></article>
+        <article><h3>Kid-Friendly Safety</h3><p>No character has to die. At 0 Health, use capture, knockout, rescue, comic mishap, lost gear, or cliffhanger danger instead.</p></article>
+      </div>
+    </section>
+
+    <section id="print" class="panel printable">
+      <p class="eyebrow">Printable Player Sheet</p>
+      <h2>Character Sheet</h2>
+      <div class="sheet-grid"><p>Name: ____________________</p><p>Species: ____________________</p><p>Class: ____________________</p><p>Level: ______</p><p>Health: ❤️ ❤️ ❤️ ❤️ ❤️</p><p>Force Points: ✨ ✨ ✨</p><p>Hero Tokens: ⭐ ⭐</p><p>Gear: ____________________</p><p>Special Ability: ____________________</p><p>Notes: ____________________</p></div>
+      <button onclick="window.print()" class="btn">Print Sheet</button>
+    </section>
+  </main>
+
+  <footer>Made for family adventures. Use your own table rules, keep it fun, and may the Force be with you.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

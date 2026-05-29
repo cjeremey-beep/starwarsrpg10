@@ -1,0 +1,14 @@
+{
+  "name": "galaxy-of-legends-family-rpg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A polished multiplayer Star Wars-inspired family tabletop RPG app for Netlify.",
+  "scripts": {
+    "build": "echo 'Static app: no build step required'",
+    "check": "node --check app.js && node --check netlify/functions/create-room.js && node --check netlify/functions/get-room.js && node --check netlify/functions/update-room.js && node --check netlify/functions/_roomStore.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "latest"
+  },
+  "devDependencies": {}
+}
